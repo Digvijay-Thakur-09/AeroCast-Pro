@@ -92,7 +92,7 @@ master_pipeline = Pipeline(steps=[
     ('preprocessor', preprocessor),
     ('model', xgb.XGBRegressor(
         objective='reg:squarederror',    # 1. Back to standard stable error tracking
-        max_depth=None,                     # 2. CRITICAL: Never leave depth unlimited for XGBoost (caps complex branching)
+        max_depth=10,                     # 2. CRITICAL: Never leave depth unlimited for XGBoost (caps complex branching)
         n_estimators=400,                
         learning_rate=0.05,              # 3. Lowered slightly to smooth out learning steps
         subsample=0.8,
